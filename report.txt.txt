@@ -1,0 +1,33 @@
+Semantic Event Detection with Optimized Vision–Language Model
+
+1. Chosen Model
+We used YOLOv8n, a lightweight object detection model from Ultralytics. 
+It is suitable for real-time applications and resource-limited systems.
+
+2. Event Detection Logic
+The system processes each video frame and detects objects such as persons and vehicles.
+Events are defined as:
+- Person Detected: at least one person in frame
+- Crowded Scene: five or more persons
+- Vehicle Detected: presence of car, bus, truck, or motorcycle
+
+3. Optimization Technique
+The original PyTorch model (yolov8n.pt) was converted into ONNX format.
+This reduces model size and improves inference speed.
+
+4. Performance Comparison
+
+Original Model:
+Frames: 529
+Time: 42.80 seconds
+FPS: 12.36
+
+Optimized Model:
+Frames: 529
+Time: 38.37 seconds
+FPS: 13.79
+
+Speed Improvement: approximately 11.5%
+
+5. Conclusion
+The optimized ONNX model achieved better inference speed while maintaining detection capability, making it more suitable for real-time and resource-constrained environments.
